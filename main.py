@@ -22,6 +22,9 @@ in the rules, so one of these is always fast and exact):
     half, bisect_right on the right half);
   * a Pareto-frontier DP as a fallback if a case met none of the bounds.
 
+Method choice is by estimated cost (the cheaper DP first); the choice
+never affects the answer, only the running time.
+
 Items of value 0 can never raise the answer and items heavier than W can
 never be taken, so both are dropped up front. When many items share a
 weight and W is small, only the best floor(W / w) values of that weight
